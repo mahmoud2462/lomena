@@ -1,0 +1,13 @@
+@use "sass:math";
+@use "sass:color";
+
+
+// Convert pixels to rem units.
+@function rem($px) {
+    @if type-of($px) != 'number' {
+        @error "Expected a number, got #{type-of($px)}.";
+    }
+// we can also use @if math.is-unitless($px) to check if the value is unitless, but in this case we want to ensure it's a number with units (like px).
+
+  @return math.div($px, 16) * 1rem;
+}

@@ -1,0 +1,152 @@
+        <!-- html tags  -->
+
+<strong></strong> bold
+<em></em> emphasis
+<mark></mark> highlight
+<del></del> delete
+<ins></ins> insert
+<s></s> strike
+<q></q> quote
+<dfn></dfn> definition
+<code></code> code
+<var></var> variable
+<kbd></kbd> keyboard
+<sub></sub> subscript   
+<sup></sup> superscript
+
+     <!-- anker tags -->
+
+<a href="we can add 
+          1- url
+          2- mailto
+          3- tel
+          4- hash (to go to a specific place(id) in the page)
+          5- go to another page
+          6- pdf
+          7- image" 
+   target="_blank"
+   rel="noopener noreferrer"
+   title=" *give information when hover over the link*"
+    
+    ></a>
+
+     <!--figure tags -->
+      <figure>
+          <img src="" alt="" sizes="" srcset="">
+          <figcaption></figcaption>
+      </figure>
+
+     <!-- form tags -->
+   type of input
+   1- text
+   2- email
+   3- passward
+   4- number
+   5- textarea
+   6- checkbox
+   7- radio
+   8- submit
+   9- reset
+   10- button
+   12- date
+   13- file
+   14- color
+   15- range
+   16- search
+   17- url
+  there is also tags like
+    1-select
+    2- datalist
+    3- progress
+    4- meter
+    <!-- example -->
+  <form action="* where the form data will be sent *" method="POST">
+    <div>
+      <label for="passward"></label>
+      <input type="password" id="passward" name="passward" value="">
+    <!-- select -->
+      <select name="" id="" multiple *for multiple select* size="*for number of options displayed*">
+        <option value="" selected *default option*></option>
+        <option value=""></option>
+        <option value=""></option>
+      </select>
+    </div>  
+    <!--checkbox *can check more than one * and radio *can only check one* -->
+      <div>
+        <label for="html">
+          <input type="checkbox" name="html" id="html" checked *checked by default*>
+        </label>
+        <label for="css">
+          <input type="checkbox" name="css" id="css">
+      </div>
+      <div>
+        <label for="">
+          <input type="radio" name="" id="" checked>
+        </label>
+        <label for="">
+          <input type="radio" name="" id="">
+      </div>
+      <div>
+        <range name="" id="" min="" max="" step=""></range>
+      </div>
+  </form>
+   
+   <!-- there is also datalist whitch is used to create a list of options for an input -->
+
+     <form action="">
+      <input type="text" name="" id="" list="name of list">
+      <datalist id="name of list">
+        <option value="option 1"></option>
+        <option value="option 2"></option>
+        <option value="option 3"></option>
+      </datalist>
+
+    <!-- example for meter -->
+    <meter min="0" max="100" value="50" low="25" high="75" optimum="50"></meter>
+    </form>
+
+    <!-- audio  -->
+    <audio src="audio.mp3"
+     controls*to display it* 
+     autoplay *for auto play*
+     loop *for loop*>
+    </audio>
+
+    <!-- figure and figcaption -->
+    <figure>
+      <figcaption>wwweeerrr</figcaption>
+      <audio src=""></audio>
+    </figure>
+
+    <!-- video  -->
+    <video src="video.mp4" controls></video>
+    
+    <!-- iframe (embed, object used the same way)
+    we can use it with url, youtube video, pdf, image, calindar 
+    -->
+    <iframe src="https://www.w3schools.com/html/html_iframe.asp" width="600" height="400"></iframe>
+
+    <!-- atributes -->
+     1- accesskey ="h".*when use cntril sheft + h it active the button *
+     2- hidden
+     3- contenteditable="true"
+     4- tabindex="number".
+     5- draggable="true"
+     6- autofocus="true"
+
+     <!-- svg -->
+     <svg width="100" height="100">
+       <circle cx="50" cy="50" r="40" stroke="green" stroke-width="4" fill="yellow" />
+     </svg>
+
+     <!-- popover -->
+      <button popovertarget="id of it "></buttonpop>
+        <div id="id" popover > pop over </div>
+
+     <!-- details , sammary  -->
+     <details>
+       <summary>summary</summary>
+       <p>details of the titile</p>
+     </details>
+
+     

@@ -1,0 +1,18 @@
+@use"../util" as u;
+
+
+h1, h2, h3 {
+    font-weight: 700;
+    line-height: 1.1;
+    margin-top: 0;
+    font-size: clamp(u.rem(28),u.rem(28) + 2vw, u.rem(48));
+}
+
+p{
+    margin-top: 0;
+    font-size: u.rem(40); ;
+}
+a, a:active, a:visited {
+ 
+    text-decoration: none;
+}

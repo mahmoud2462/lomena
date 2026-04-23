@@ -1,0 +1,22 @@
+@use"../util" as u;
+html {
+    box-sizing: border-box;
+    font-size: 100%;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: inherit;
+}
+
+body {
+    margin-top: 0;
+    padding-top: 0;
+    background-color: u.$bg;
+    font-family: u.$font;
+    color: aqua;
+    @include u.respond('desktop') {
+        font-size: 1.2rem;
+    }
+}

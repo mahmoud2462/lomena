@@ -1,0 +1,140 @@
+/*  backgroud */
+
+body {
+  background-image: url("img\background.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  /* shorthand */
+  background: url("img\background.jpg") no-repeat center/cover;
+
+  /* to make the background fixed or scrol */
+  background-attachment: fixed;
+
+  /* linear gradient */
+  background: linear-gradient(direction, color1, color2);
+}
+
+/* a tag */
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  color: red;
+}
+
+a:visited {
+  color: green;
+}
+
+a:active {
+  color: blue;
+}
+a:focus {
+  color: yellow;
+}
+
+/* display property 
+
+    display block *each element takes the whole width and can accept width and hight and margin bottom, top*
+    
+    display inline *all in the same line and cant accept width and hight and margin bottom, top* 
+    
+    display inline-block *all in the same line and can accept width and hight and margin bottom, top*  
+    
+    note the deference between display none and view transparent is the first remove it totaly the second make it transparent.
+    
+/* position property */
+/* 1-static (defult) *cant accept left,right, top, botton and z-index properties* 
+
+   2-relative * can accept left,right, top, botton properties and z-index properties* 
+
+   3-absolute * 1-can accept left,right, top, botton properties and z-index properties
+                2-removes the element from the normal flow* 
+
+   4-fixed * 1-can accept left,right, top, botton properties and z-index properties
+             2-removes the element from the normal flow*
+
+   5-sticky *can accept left,right, top, botton properties and z-index properties*
+   */
+
+/* flex */
+/*
+   1- flex grow 
+   2- flex shrink
+   3- flex basis
+
+    shorthand 
+    flex: flex-grow flex-shrink flex basis;
+    order: 1; *to determine the order of the element *
+    
+/* media query, container query */ /* 
+*- to use container query we use container-type: inline-size (for width) or size (for height and width we );*
+ - we can also use container-name to name the container for more specificity *
+/* @media screen and (min-width: 600px) {
+   /* @media screen and (min-width: 600px) {
+ body{
+        background-color: red;
+    }
+}
+   @container container name (min-width: 600px) {
+    body{
+        background-color: red;
+    }
+}
+
+# filter:
+
+    blur(px)
+    brightness
+    contrast
+    drop-shadow
+    grayscale
+    hue-rotate
+    invert
+    opacity
+    saturate
+    sepia
+
+
+#git commands:
+    git config --global user.name "username"
+    git config --global user.email "email"
+    git init
+    git add .
+    git commit -m "message"
+    git push origin main
+ 
+
+   ~ home directory
+   / root directory 
+ ls -a  * to see hidden files*
+ ls -r  * to see files in reverse order*
+ ls ~/* to see files in home directory*
+ ls -l * to see files in long format*
+ ls -la * to see files in long format and hidden files*
+
+ ssh keygen -t ed25519 -c "mahmoudatia246@gmail.com"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    */

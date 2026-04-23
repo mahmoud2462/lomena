@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quiz 1</title>
+    <link rel="stylesheet" href="css/all.min.css">
+</head>
+<body>
+    <form action="" style="margin-bottom: 10px; background-color: thistle; width: 500px; height: 50px; box-shadow: 30px gray; margin:10px auto;display: flex; flex-direction: row;align-items: center; justify-content: space-around; border-radius: 10px; gap: 15px;">
+        <input  type="text" id="text" placeholder="type" style="width: 250px; height: 20px;flex-basis: 75%; border: none;margin-left: 10px;">
+        <button id="btn" type="submit" style="flex-basis: 10%">add</button>
+    </form>
+</body>
+<script>
+    let form = document.querySelector("form");
+     let text = document.getElementById("text");
+    let btn = document.getElementById("btn");
+
+
+
+
+
+
+
+// let p1 ='';
+//  let test = document.createElement("p");
+// test.innerHTML = localStorage.getItem("task");
+// document.body.appendChild(test);
+// console.log(test);
+// console.log(test.outerHTML);
+window.onload = function(){
+    text.value = "";  
+ form.addEventListener("submit", function(e){
+       e.preventDefault();})};
+    let test = document.querySelectorAll("p");
+
+   for(f = 0; f <= test.length; f++){
+    form.addEventListener("submit", function(e){
+       e.preventDefault();
+ 
+        if(text.value.length > 0){
+         
+           let p1 = document.createElement("p");
+         p1.className = `p1 ${document.querySelectorAll("p").length}`;
+           let p2 = document.createElement("p");
+            p2.className = `p2 ${document.querySelectorAll("p").length}`;
+           let del = document.createElement("button");
+            del.className = `del ${document.querySelectorAll("p").length}`;
+           del.innerText = "delete";
+              document.body.appendChild(p1);
+             
+              p1.appendChild(p2);
+              p1.appendChild(del);
+                p2.innerText = text.value;
+//styling
+            p1.style.cssText ="margin-bottom: 10px;background-color: thistle; width: 500px; height: 50px; box-shadow: 30px gray; margin:10px auto;display: flex; flex-direction: row;align-items: center; justify-content: space-around; border-radius: 10px; gap: 15px;"
+           p2.style.cssText ="background-color: white;width: 250px; height: 20px;flex-basis: 75%; border: none;margin-left: 10px;";
+           del.style.cssText ="flex-basis: 10%; height: 25px;";
+     
+ //session storage
+           for(let i=0; i<document.getElementsByClassName("p1").length;i++){
+            window.sessionStorage.setItem(`task${i}`,`${p1.outerHTML}`);}
+            del.addEventListener("click", function(){
+                document.body.removeChild(p1);
+              })}
+          text.value = "";
+         
+      
+    })};
+
+
+if (sessionStorage.length > 0){
+for(let i=0;i<sessionStorage.length;i++){
+  form.addEventListener("submit", function(e){
+       e.preventDefault();});
+  document.body.innerHTML += sessionStorage.getItem(sessionStorage.key(i))
+  let del = document.querySelectorAll(".del");
+  let p1 = [...document.querySelectorAll(".p1")];
+  let p2 = [...document.querySelectorAll(".p2")];
+  [...p1].forEach(element => {
+     element.appendChild(p2[p1.indexOf(element)]);
+     element.appendChild(del[p1.indexOf(element)]);
+     del[p1.indexOf(element)].addEventListener("click", function(){
+                  document.body.removeChild(p1[p1.indexOf(element)]);
+                sessionStorage.removeItem(`task${p1.indexOf(element)}`);
+
+              })});
+  ;
+       }}
+
+      // if(text.value.trim() !== ""){
+       
+        
+</script>
+</html>
