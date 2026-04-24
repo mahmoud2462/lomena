@@ -116,14 +116,13 @@ a:focus {
  ls -l * to see files in long format*
  ls -la * to see files in long format and hidden files*
 
- ssh keygen -t ed25519 -c "mahmoudatia246@gmail.com"
+ ssh-keygen -t ed25519 -C "mahmoudatia246@gmail.com"
+ cat *to show the content of a file*
+ eval $(ssh-agent -s) *to get agent id*
+ ssh-add ~/.ssh/github_ssh
 
 
-
-
-
-
-
+git
 
 
 
