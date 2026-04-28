@@ -100,14 +100,15 @@ a:focus {
 
 
 #git commands:
-    git config --global user.name "username"
-    git config --global user.email "email"
-    git init
-    git add .
-    git commit -m "message"
-    git push origin main
- 
 
+git init
+git add .
+git commit -m "message"
+git push origin main
+
+
+git config --global user.name "username"
+git config --global user.email "email"
    ~ home directory
    / root directory 
  ls -a  * to see hidden files*
@@ -125,15 +126,116 @@ a:focus {
 git
 
 
+#accessability:
+
+role = "" *the first thing read by screen readers*
+ aria-label="" *for labelling links for blind pepole*
+tabindex="0"
+aria-labelledby="id"
+aria-discribledby=
+aria-controls=
+aria-owns=
+aria-hidden= "true"
+aria-expanded= "true"
+
+
+
+#### css selectors:
+
+
+> direct child combinator
++ immediate sibling combinator *must be immediately after it*
+  ex:   h + a {}
+~ all sibling combinator
+
+#pseudo element *need ::*
+- first-line
+- first-letter
+- selection *when select like to copy text*
+- 
+#pseudo class *need :*
+1-required
+2-placeholder-shown
+3-file-selector-button 
+4-marker *to add content before or after the element*
+5-first-child
+6-last-child
+7-nth-child()
+  nth-child(odd) *odd numbers*
+  nth-child(even) *even numbers*
+  nth-child(2n) *every second number*
+8-first-of-type
+9-last-of-type
+10-only-child
+11-only-of-type
+12-nth-of-type
+13-nth-last-child
+14-nth-last-of-type
 
 
 
 
+1- select element by attribute: 
+    -example:
+    input[type="text"]
+  -we can also select two attributes:
+    -example:
+    input[type="text"][name="email"]
+  -to select element by the first word or the first letter:
+    -example:
+    input[name^="email"] *^ mean first *
+  -to select element by the last word or the last letter:
+    -example:
+    input[href$=".com"] *$ mean last *
+  -to select element contains the word or the letter:
+    -example:
+    input[name*="email"]
 
 
 
 
+- form:focus-within
+- form:valid
+- form:invalid
+-input::placeholder
+
+-p:first-of-type
+-p:last-of-type
 
 
+#grid:
+repeat:
+    repeat(auto-fill, minmax(300px, 1fr)) *auto but no fitting the available space*
+    repeat(auto-fit, minmax(300px, 1fr))  *auto and fitting the available space*
 
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-column:1/
+    grid-row-start: 1;
+    grid-row-end: 2;
+
+## animation and keyframes:
+
+@keyframes example {
+    from {background-color: red;}    
+    to {background-color: yellow;}   
+
+    we can also use percentage:
+   0% {background-color: red;}
+    50% {background-color: yellow;}
+    100% {background-color: red;}
+    
+  }
+   
+  div {
+    width: 100px;
+    height: 100px;
+    background: red;
+    animation-name: example;
+    animation-duration: 4s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    animation-delay: 2s;    
+  }
+    
     */
