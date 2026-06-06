@@ -1,5 +1,125 @@
-/*                            LEC 11 WORKING WITH RXJS (OBSERVABLES)
-                            ------------------------------------------
+/*       
+                                          LEC 1 instal angular
+                                    ------------------------------
+ npm install -g @angular/cli
+ ng new project-name
+ npm start  to run the project
+ ng g c place  to create a component
+ 
+                                    -----------------------------------
+                                            // LEC 2 Components
+                                            --------------------
+                               
+# we can add a outer wraper to the component to add common things to all components.
+
+<app-header> the content</app-header>    
+and in the wrapper component:
+div class="wrapper">
+<ng-content/>
+</div>
+
+                                   -----------------------------------
+                                            // LEC 6 
+                                            --------------------
+#selectors: (like css selectors) we can select mu:
+1- element selector:  selector:"app-header" or selector:"[button]"
+2- class selector:    selector:""
+3- attribute selector:  selector:[]
+
+#<ng-content/>: 
+ -used to add content that is between the opening and closing tags of the component
+  in spesific place like:  <app-header><ng-content/></app-header>
+ -to put content in 2 different places we use:
+  1- select atribute:
+    <app-header><ng-content select="h1"></ng-content></app-header>
+    *all the content will be added to the first ng content*
+  2- select class:
+   <ng-content select=".wrapper"></ng-content>
+  3- select ngprojectas: 
+ -in latest version of angular we can make afallback content by rapping it inside ngcontent:
+  <ng-content select="h1"> fallback content </ng-content>    
+ -ng-content* what it take place for * isnt afected by css so we can use: 
+  1-encapsulation: ViewEncapsulation.None *to disable encapsulation*  
+  2-use :host in css to style the content of the parent component.
+   *parent of the component is the one which rappe the component after render*
+   *we can use @hostbinding to do the same thing*
+   *we can use host to set an event listener to the parent component*
+   *we can use @hostlistener to do the same thing*
+  emample:
+    @component({
+      host: {
+         class: 'wrapper',
+        '(click)': 'onClick()'
+      }
+    })
+ #to get access to the host element we can use:
+  el = inject(ElementRef);
+#to add class dynamically to element we use:
+ -<div [class.wrapper] = "value == true"></div>
+ or
+ -<div [class] = "{
+    wrapper: value == true,
+    anotherClass: value == false
+    }"></div>
+ -we can style using the same way 
+  [style]= "{'background-color': value == true ? 'red' : 'green'}
+ *in js and ts we cant use - or space in class name so we use camelCase or use it in "" *
+
+#to use template reference variable in component use:
+   1- pass it as an input to the component:
+   2- use @viewChild() to get the element: we use ngAfterViewInit to get the element
+   3- use @viewChildren() to get all the elements:
+   4- use @contentChild() to get the content of the component(projected content): ngAfterContentInit to get the element
+   5- use @contentChildren() to get all the content of the component(projected content):
+
+
+# to perform certain action when signal value changes we use:
+  -costractor(){
+  effect(() => {
+    console.log(this.name);
+  }) 
+   ai  this.name$.subscribe((value) => console.log(value));
+  }
+
+
+
+
+
+                        -------------------------------------------------------------
+                                               LEC 8 pipes
+                                  ------------------------------------------
+   syntax: | pipeName: args                               
+# pipes:
+1- built in pipes:                               
+  1- date pipe:
+  2- decimal pipe:
+    - number: min_number.min_fraction-max_fraction
+  2- currency pipe:
+  3- json pipe:
+  4- lowercase pipe:
+  5- uppercase pipe:
+  6- slice pipe:
+  7- async pipe:
+
+2- custom pipes:
+  1- create pipe:
+    @Pipe({
+      name: 'customPipe',
+      standalone: true,
+      pure: false *used to disable caching to make pipe run every time*
+                  *in default pipe caching and dont run till the refrance of the value changes*
+    })
+    export class CustomPipe implements PipeTransform {
+      transform(value: any, ...args: any[]): any {
+        return value;
+      }
+    }
+  2- use pipe in template: {{value | customPipe}}
+
+*to see example of pipe to change cel to fah we go to lec 7*
+                        -------------------------------------------------------------
+                                    LEC 11 WORKING WITH RXJS (OBSERVABLES)
+                                  ------------------------------------------
 
 
 1- how to use rxjs.
@@ -37,7 +157,7 @@ interval(1000).subscribe((value) => console.log(value));
                             ----------------------------------------------------------
  to contact with backend.
 
-     #first iin app.module.                       
+     #first in app.module.                       
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
@@ -243,7 +363,7 @@ $ notes: when using ngmodel anglular gives the input some classes based on the c
 
         -in nested form group we use "get".
 
-        example: *example of validate equalization to input value*,*parameterd custom validator*
+        example: *example of validate equalization to input value*,*parameterd custom validator* (to check if the password is equal to the confirm password):
         function pass(cn1: string , cn2: string){
           return(cotrol:AbstractControl) => {
            const val1 = control.get("cn1")?.value;
@@ -272,7 +392,7 @@ $ notes: when using ngmodel anglular gives the input some classes based on the c
         const value = JSON.parse(emaill);
       
          this.form.controls.email.setValue(value.email);
-         or
+         orö
          this.form.patchValue({     *patchvalue can set any number of controls*
          email: value.email 
          });
@@ -323,7 +443,7 @@ $ notes: when using ngmodel anglular gives the input some classes based on the c
                        LEC 14. Routing & Building Multi-page Single Page Applications
                      ------------------------------------------------------------------------
 
-
+   -routing is adding something in somewhere in the page when adding a something in the url of the page.
    -we use router by providing it in boot strap function in main.ts file:
 
     import { provideRouter } from '@angular/router';
@@ -335,9 +455,9 @@ $ notes: when using ngmodel anglular gives the input some classes based on the c
     }
     ).catch((err) => console.error(err));
   
-  - form more cleaner way we create the array of objects i separate file:
+  - form more cleaner way we create the array of objects in separate file:
     export let routes: Routes = [{
-    path: ""   *your domain/*
+    path: ""   *your domain/* (no need to write the domain name cause it is written in default),
     component: ... ;
     }]  
   - we can also separate the providers array:
@@ -349,13 +469,21 @@ $ notes: when using ngmodel anglular gives the input some classes based on the c
 
    <router-outlet></router-outlet>
 
-  # to change the url name we use :
+  # to change the url name we use : (we dont use href because we dont want to reload the page)
    <a [routerLink]="tasks">
 
   # to change the class of the link that we use:
    <a [routerLink]="tasks" routerLinkActive="selected">
 
   # to change the url name by dynamic way we use :
+   -in main.ts:
+     import { withComponentInputBinding } from '@angular/router';
+     bootstrapApplication(AppComponent,
+    {providers:
+    [provideRouter(router,
+    withComponentInputBinding()
+    )]
+    }
    -in routes.ts:
      export const routes : Routes =  [{
        path : 'user/:user', * : is important*
@@ -373,24 +501,28 @@ $ notes: when using ngmodel anglular gives the input some classes based on the c
      provideRouter(
      router,
      withComponentInputBinding(),
-     withRouterConfig({paramsInheritanceStrategy : 'always'})):
+     withRouterConfig({paramsInheritanceStrategy : 'always'})): *to make the dynamic url usable in the children of component*
    -in the component:
     user *must be same like the dynamic url* = input.required<string>()
    
   -another way to get the dynamic url is to use activatedRoute:
     import { ActivatedRoute } from '@angular/router';
+    usernname: string = '';
     constructor(private route: ActivatedRoute) {}
-      this.activatedRoute.paramMap.subscribe({next:(params) => {
-      this.usernname = this.UsersService.users.find((user) => user.id === params.get('user'))?.name || ''; 
-      }})
-      }
+    ngOnInit() {  
+    const subscibtion = this.route.paramMap.subscribe({next:(params) => {
+    this.usernname = this.UsersService.users.find((user) => user.id === params.get('user'))?.name || ''; 
+    }})
+    }
+      this.destroyRef.onDestroy(() => subscibtion.unsubscribe());
+
   -third way to get the dynamic url is to use activatedRoute.snapshot and it is better than the second way because it  is not subscribe and it is faster but it is not reactive and it will not update the value if the url changes:
     import { ActivatedRoute } from '@angular/router';
     constructor(private route: ActivatedRoute) {}
       this.usernname = this.UsersService.users.find((user) => user.id === this.activatedRoute.snapshot.paramMap.get('user'))?.name || ''; 
       }
 
-  -forth way to get the dynamic url is to use activatedRoute.snapshot and resolve and its more leaner:
+  -forth way to get the dynamic url is to use activatedRoute.snapshot and resolve and it is more leaner:
    -in routes.ts:
     export const routes : Routes =  [{
     path : 'user/:user',
@@ -408,7 +540,7 @@ $ notes: when using ngmodel anglular gives the input some classes based on the c
     const user = userService.users.find((user) => user.id ===  activateRoute.paramMap.get('user'))?.name || '';
      return user;
   }
-$note: to set dynamic title we use title service in route like resolve and use it i ts file:
+$note: to set dynamic title we use title service in route like resolve and use it in ts file:
   export const userTitle: ResolveFn<string> = (
     routes, state) => {
      return UserResolverService(routes, state); *we use resolve function to simpify the code*
@@ -429,10 +561,12 @@ $notes: - resolve function will resolve when ever route parameter change and it 
 
   # nested routes:
 
-  -nested routes are used to show more than one component in the same page.
+  -nested routes are used to show children component in parent component when use specific url.
+  -use children in the route object.
+  -children path inherit the parent path.
   -to use nested routes we use  array in the route object.
   -we also use routerOutlet to determine the place of the nested component in html page of the parent component.
-  -we use redirectTo .
+  -we use redirectTo *to redirect to another url*.
   -pathMatch can be "full" *the whole url must match the path* or "prefix" *the start of url must match the path*.
   -using path: '**' to show a component when the url is not found. 
   -example:
@@ -468,7 +602,7 @@ $notes: - resolve function will resolve when ever route parameter change and it 
   import { Router } from '@angular/router';
   this.router.navigate(['/tasks'],{replaceUrl: true}); *replaceUrl to replace the current url in the history*  
   
-# using query parameters:
+# using query parameters: *use to add or get data from the url(after "?" in the url)*
   import { Routerlink } from '@angular/router';
   import { withcomponentinputbinding } from '@angular/router';  *in main.ts*
   -in template:

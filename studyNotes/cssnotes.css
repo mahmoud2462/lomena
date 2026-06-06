@@ -129,7 +129,7 @@ git
 #accessability:
 
 role = "" *the first thing read by screen readers*
- aria-label="" *for labelling links for blind pepole*
+aria-label="" *for labelling links for blind pepole*
 tabindex="0"
 aria-labelledby="id"
 aria-discribledby=
