@@ -121,15 +121,16 @@ a:focus {
     git remote add origin https://github.com/username/repo.git  *origin is the name of the remote repo we can change it*
  
  #push to remote repo:
-  git push -u origin main  
+  git push -u origin main  *orign is the name of the remote repo, main is the name of the branch, -u is to set 
+                            the remote repo as the default so no need to write origin and main again*
 ________________________________________
   
 other commands:
  
 1- git status                   *to see the status of the repo (which files are changed)*
 2- git log                      *to see the commit history*
-3- git checkout -b branch_name  *to create a new branch*
-4- git checkout branch_name     *to switch to a branch*
+3- git checkout branch_name     *to switch to a branch*
+4- git checkout -b branch_name  *to create a new branch and switch to it*
 5- git checkout -f branch_name  *to force switch to a branch*
 5- git branch                   *to see all the branches*
 6- git branch -d branch_name    *to delete a branch*
@@ -137,15 +138,22 @@ other commands:
 8- git switch -c branch_name    *to create a new branch and switch to it*
 9- git switch branch_name       *to switch to a branch*
 10- git branch -M main          *to change the name of the branch*
+11- git pull                    *to pull the changes from the remote repo*
+12- git reset                   *to reset the repo to the last commit *
+13- git reset commit_id         *to reset the repo to this commit and make the commit after it unstaged(before 
+                                 git add stage)*
+14- git reset --soft            *same but make the commit in staged (before git commit stage)*
+15- git reset --hard            *same but remove the commit*
+
+16- git branch new_branch name of branch you want to make of       *to create a new branch from another branch*
+
+17- git revert commit_id         *to revert a commit*           search
+18- git stash                    *to save the changes in a temporary file*
+19- git stash list               *to see the temporary files*
+20- git stash apply stash_name   *to apply the changes from the temporary file*
+21- git stash pop                *to apply the changes from the temporary file and delete the temporary file*
 
 
-
-#to merge a branch to main:
-1- git checkout main
-2- git merge branch_name
-3-
-4- git push -u origin main
-  
 
 
    ~ home directory
