@@ -101,14 +101,53 @@ a:focus {
 
 #git commands:
 
-git init
-git add .
-git commit -m "message"
-git push origin main
+-to create a new repo:
+
+ #making local repo:
+  git init
+  git add .
+  git commit -m "message"
+  
+ #making remote repo:
+ -in git hub:
+  make new repo.
+  get the url of the repo.
+  
+ -in vs code terminal:
+  -set username and email:
+    git config --global user.name "username"
+    git config --global user.email "email"
+  -add remote repo:
+    git remote add origin https://github.com/username/repo.git  *origin is the name of the remote repo we can change it*
+ 
+ #push to remote repo:
+  git push -u origin main  
+________________________________________
+  
+other commands:
+ 
+1- git status                   *to see the status of the repo (which files are changed)*
+2- git log                      *to see the commit history*
+3- git checkout -b branch_name  *to create a new branch*
+4- git checkout branch_name     *to switch to a branch*
+5- git checkout -f branch_name  *to force switch to a branch*
+5- git branch                   *to see all the branches*
+6- git branch -d branch_name    *to delete a branch*
+7- git merge branch_name        *to merge a branch*
+8- git switch -c branch_name    *to create a new branch and switch to it*
+9- git switch branch_name       *to switch to a branch*
+10- git branch -M main          *to change the name of the branch*
 
 
-git config --global user.name "username"
-git config --global user.email "email"
+
+#to merge a branch to main:
+1- git checkout main
+2- git merge branch_name
+3-
+4- git push -u origin main
+  
+
+
    ~ home directory
    / root directory 
  ls -a  * to see hidden files*
